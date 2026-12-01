@@ -93,7 +93,7 @@ export const requestPasswordReset = handleAsyncError(async (req, res, next) => {
     );
   }
 
-  const resetPasswordURL = `${req.protocol}://${req.get('host')}/reset/${resetToken}`;
+  const resetPasswordURL = `${process.env.FRONTEND_URL}/reset/${resetToken}`;
   const message = `Use the following link to reset your password:${resetPasswordURL}.
       \n\n This link will expire in 30 minutes.\n\n If you didn't request a password reset, please ignore this message.`;
 
